@@ -1,0 +1,14 @@
+include:
+  - compose.db.yaml
+services:
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/configstore
+      SPRING_DATASOURCE_USERNAME: configstore
+      SPRING_DATASOURCE_PASSWORD: configstore
+    ports:
+      - '8080:8080'

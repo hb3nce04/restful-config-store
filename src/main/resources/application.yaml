@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: restful-config-store
+  docker:
+    compose:
+      file: compose.db.yaml # IDE run starts only the DB; compose.yaml is the full stack
